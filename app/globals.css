@@ -1,2 +1,50 @@
 @import "tailwindcss";
 
+.toast-confetti {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.toast-confetti span {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 7px;
+	height: 11px;
+	background: #facc15;
+	animation: confetti-burst 700ms ease-out forwards;
+}
+
+.toast-confetti span:nth-child(2n) {
+	background: #38bdf8;
+}
+
+.toast-confetti span:nth-child(3n) {
+	background: #fb7185;
+}
+
+.toast-confetti span:nth-child(1) { --x: -75px; --y: -48px; --r: -25deg; }
+.toast-confetti span:nth-child(2) { --x: -48px; --y: -66px; --r: 35deg; }
+.toast-confetti span:nth-child(3) { --x: -15px; --y: -78px; --r: -15deg; }
+.toast-confetti span:nth-child(4) { --x: 24px; --y: -72px; --r: 45deg; }
+.toast-confetti span:nth-child(5) { --x: 60px; --y: -52px; --r: -35deg; }
+.toast-confetti span:nth-child(6) { --x: 82px; --y: -20px; --r: 25deg; }
+.toast-confetti span:nth-child(7) { --x: -88px; --y: -15px; --r: 40deg; }
+.toast-confetti span:nth-child(8) { --x: -62px; --y: 25px; --r: -45deg; }
+.toast-confetti span:nth-child(9) { --x: -22px; --y: 42px; --r: 20deg; }
+.toast-confetti span:nth-child(10) { --x: 22px; --y: 48px; --r: -30deg; }
+.toast-confetti span:nth-child(11) { --x: 60px; --y: 30px; --r: 50deg; }
+.toast-confetti span:nth-child(12) { --x: 88px; --y: 4px; --r: -20deg; }
+
+@keyframes confetti-burst {
+	from {
+		opacity: 1;
+		transform: translate(-50%, -50%) rotate(0deg);
+	}
+	to {
+		opacity: 0;
+		transform: translate(var(--x), var(--y)) rotate(var(--r));
+	}
+}
+
